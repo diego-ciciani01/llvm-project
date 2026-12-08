@@ -79,6 +79,10 @@ BPFTargetLowering::BPFTargetLowering(const TargetMachine &TM,
   setOperationAction(ISD::INTRINSIC_W_CHAIN, MVT::v16i32, Legal);
   setOperationAction(ISD::INTRINSIC_VOID,    MVT::v16i32, Legal);
   setOperationAction(ISD::INTRINSIC_WO_CHAIN, MVT::v16i32, Legal);
+  // Both 512-bit vector types share the same register class.
+  // Reinterpreting lane widths preserves the register bit pattern.
+  setOperationAction(ISD::BITCAST, MVT::v16i32, Legal);
+  setOperationAction(ISD::BITCAST, MVT::v8i64, Legal);
   setStackPointerRegisterToSaveRestore(BPF::R11);
   setOperationAction(ISD::BR_CC, MVT::i64, Custom);
   setOperationAction(ISD::BR_JT, MVT::Other, Expand);

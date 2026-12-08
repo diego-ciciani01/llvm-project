@@ -225,6 +225,28 @@ void BPFDAGToDAGISel::Select(SDNode *Node) {
     return;
   }
 
+  case ISD::BITCAST: {
+    SDValue Src = Node->getOperand(0);
+    EVT SrcVT = Src.getValueType();
+    EVT DstVT = Node->getValueType(0);
+
+    // Reinterpret the same 512-bit vector register.
+    if ((SrcVT == MVT::v8i64 && DstVT == MVT::v16i32) ||
+        (SrcVT == MVT::v16i32 && DstVT == MVT::v8i64)) {
+
+      SDValue RC = CurDAG->getTargetConstant(
+          BPF::ZMMRCRegClassID, SDLoc(Node), MVT::i32);
+
+      CurDAG->SelectNodeTo(
+          Node, TargetOpcode::COPY_TO_REGCLASS,
+          DstVT, Src, RC);
+
+      return;
+    }
+
+    break;
+  }
+
   case ISD::FrameIndex: {
     int FI = cast<FrameIndexSDNode>(Node)->getIndex();
     EVT VT = Node->getValueType(0);
