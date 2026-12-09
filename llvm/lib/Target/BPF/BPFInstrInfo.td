@@ -1613,6 +1613,11 @@ def SIMD_BROADCAST32 : BPFSIMDInst<10,
     (ins GPR32:$src),
     "simd_broadcast32\t$dst, $src">;
 
+def SIMD_BROADCAST64 : BPFSIMDInst<14,
+    (outs ZMMRC:$dst),
+    (ins GPR:$src),
+    "simd_broadcast64\t$dst, $src">;
+
 
 let GISelShouldIgnore = 1 in
 def : Pat<(int_bpf_simd_rol v8i64:$a, timm:$shift),
@@ -1667,3 +1672,7 @@ def : Pat<(int_bpf_simd_madd52luq v8i64:$acc, v8i64:$a, v8i64:$b),
 let GISelShouldIgnore = 1 in
 def : Pat<    (int_bpf_simd_broadcast32 i32:$src),
     (SIMD_BROADCAST32 GPR32:$src)>;
+
+let GISelShouldIgnore = 1 in
+def : Pat<    (int_bpf_simd_broadcast64 i64:$src),
+    (SIMD_BROADCAST64 GPR:$src)>;

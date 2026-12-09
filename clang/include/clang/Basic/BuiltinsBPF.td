@@ -35,6 +35,12 @@ def simdBroadcast32 : TargetBuiltin {
   let Prototype = "_Vector<16, int>(int)";
 }
 
+def simdBroadcast64 : TargetBuiltin {
+  let Spellings = ["__builtin_bpf_simd_broadcast64"];
+  let Attributes = [NoThrow, Const];
+  let Prototype = "_Vector<8, unsigned long long int>(unsigned long long int)";
+}
+
 // Preserve enum value
 def PreserveEnumValue : TargetBuiltin {
   let Spellings = ["__builtin_preserve_enum_value"];
